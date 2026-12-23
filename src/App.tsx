@@ -862,6 +862,42 @@ export default function App() {
     </div>
   );
 
+  const desktopHeader = (
+    <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-3 sm:px-4">
+      <div className="flex items-center gap-2">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber to-[#e08e2d] shadow-lg shadow-amber/15">
+          <Sparkles size={15} className="text-ink" strokeWidth={2.4} />
+        </div>
+        <div>
+          <h1 className="text-sm font-bold leading-tight tracking-tight text-white">FileForge</h1>
+          <p className="hidden text-[10px] leading-tight text-mute sm:block">Crea qualsiasi file dal browser</p>
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <button
+          onClick={openFilePicker}
+          title="Importa file"
+          className="flex items-center gap-1.5 rounded-lg border border-line bg-elev px-3 py-2 text-[11px] font-semibold text-soft transition hover:border-mint/40 hover:text-mint active:bg-elev/80"
+        >
+          <Import size={15} />
+          <span className="hidden sm:inline">Importa file</span>
+        </button>
+        <button
+          onClick={() => setProjectPanelOpen((v) => !v)}
+          title={projectPanelOpen ? 'Chiudi pannello progetto' : 'Apri pannello progetto'}
+          className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[11px] font-semibold transition active:bg-elev/80 ${
+            projectPanelOpen
+              ? 'border-amber/40 bg-amber/10 text-amber hover:bg-amber/20'
+              : 'border-line bg-elev text-soft hover:border-amber/50 hover:text-amber'
+          }`}
+        >
+          <FolderArchive size={15} />
+          <span className="hidden sm:inline">{projectPanelOpen ? 'Chiudi progetto' : 'Apri progetto'}</span>
+        </button>
+      </div>
+    </header>
+  );
+
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-ink text-[#e6ebf5]">
       <input
@@ -873,9 +909,12 @@ export default function App() {
       />
       {typeof window !== 'undefined' && window.innerWidth >= 1024
         ? (
-          <div className="flex min-h-0 flex-1 lg:flex">
-            {desktopLayout}
-          </div>
+          <>
+            {desktopHeader}
+            <div className="flex min-h-0 flex-1 lg:flex">
+              {desktopLayout}
+            </div>
+          </>
         )
         : (
           <>
