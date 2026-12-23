@@ -53,7 +53,7 @@ export default function TemplateSidebar({ onCreateFromTemplate, onCreateCustom, 
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-panel">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-panel">
       {/* Search */}
       <div className="shrink-0 border-b border-line p-3">
         <div className="relative">

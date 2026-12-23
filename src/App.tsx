@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check, Code2, Columns2, Copy, Download, Eye, EyeOff, FileCode2, FilePlus2, FolderArchive,
-  LayoutGrid, Sparkles, Wand2, X, MoreVertical, Trash2,
+  Import, LayoutGrid, Sparkles, Wand2, X, MoreVertical, Trash2,
 } from 'lucide-react';
 import CodeEditor from './components/CodeEditor';
 import Preview from './components/Preview';
@@ -83,6 +83,8 @@ export default function App() {
   const [snippetOpen, setSnippetOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [projectPanelOpen, setProjectPanelOpen] = useState(true);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const toastTimer = useRef<number | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const pending = useRef(false);
@@ -169,6 +171,22 @@ export default function App() {
     while (files.some((f) => f.name === name)) { n++; name = `nuovo-file-${n}.txt`; }
     createFile(name, '', 'text');
     showToast('Nuovo file vuoto creato');
+  };
+
+  const openFilePicker = () => fileInputRef.current?.click();
+
+  const handleImportChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const content = ev.target?.result as string;
+      createFile(file.name, content ?? '', inferPreviewKind(file.name));
+      showToast(`Importato ${getBaseName(file.name)}`);
+    };
+    reader.onerror = () => showToast('Errore durante la lettura del file');
+    reader.readAsText(file);
+    e.target.value = '';
   };
 
   const updateActive = (patch: Partial<WorkspaceFile>) => {
@@ -437,6 +455,20 @@ export default function App() {
                 >
                   <Download size={12} /> <span className="hidden md:inline">.{getExtension(active.name) || 'file'}</span>
                 </button>
+                <button
+                  onClick={openFilePicker}
+                  title="Importa file"
+                  className="flex items-center gap-1 rounded-md border border-line bg-elev p-1.5 text-soft transition hover:border-mint/40 hover:text-mint"
+                >
+                  <Import size={14} />
+                </button>
+                <button
+                  onClick={() => setProjectPanelOpen((v) => !v)}
+                  title={projectPanelOpen ? 'Chiudi pannello progetto' : 'Apri pannello progetto'}
+                  className="flex items-center gap-1 rounded-md border border-line bg-elev p-1.5 text-soft transition hover:border-amber/50 hover:text-amber"
+                >
+                  <FolderArchive size={14} />
+                </button>
               </div>
             </div>
 
@@ -461,20 +493,22 @@ export default function App() {
         )}
       </main>
 
-      <aside className="flex min-w-[240px] shrink-0 border-l border-line lg:flex">
-        <ProjectPanel
-          files={files}
-          activeId={active?.id ?? ''}
-          exporting={exporting}
-          options={options}
-          onOptionsChange={setOptions}
-          onOpen={(id) => { setActiveId(id); }}
-          onDelete={deleteFile}
-          onDownloadOne={(f) => { downloadFile(f, options); showToast(`Scaricato ${getBaseName(f.name)}`); }}
-          onDownloadZip={handleDownloadZip}
-          onAddBlank={addBlank}
-        />
-      </aside>
+      {projectPanelOpen && (
+        <aside className="flex min-w-[240px] shrink-0 border-l border-line lg:flex">
+          <ProjectPanel
+            files={files}
+            activeId={active?.id ?? ''}
+            exporting={exporting}
+            options={options}
+            onOptionsChange={setOptions}
+            onOpen={(id) => { setActiveId(id); }}
+            onDelete={deleteFile}
+            onDownloadOne={(f) => { downloadFile(f, options); showToast(`Scaricato ${getBaseName(f.name)}`); }}
+            onDownloadZip={handleDownloadZip}
+            onAddBlank={addBlank}
+          />
+        </aside>
+      )}
     </>
   );
 
@@ -660,6 +694,13 @@ export default function App() {
                 </button>
               )}
               <button
+                onClick={openFilePicker}
+                title="Importa file"
+                className="rounded-md border border-line bg-elev p-2 text-soft transition hover:border-mint/40 hover:text-mint active:bg-elev/80"
+              >
+                <Import size={14} />
+              </button>
+              <button
                 onClick={handleCopy}
                 title="Copia contenuto"
                 className="rounded-md border border-line bg-elev p-2 text-soft transition hover:border-mint/40 hover:text-mint active:bg-elev/80"
@@ -816,6 +857,13 @@ export default function App() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-ink text-[#e6ebf5]">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=""
+        onChange={handleImportChange}
+        className="hidden"
+      />
       {typeof window !== 'undefined' && window.innerWidth >= 1024
         ? (
           <div className="flex min-h-0 flex-1 lg:flex">
@@ -825,7 +873,7 @@ export default function App() {
         : (
           <>
             {mobileHeader}
-            <div className="flex min-h-0 flex-1 overflow-hidden">
+            <div className="flex min-h-0 flex-1 w-full min-w-0 overflow-hidden">
               {mobileView === 'templates' && templatesView}
               {mobileView === 'editor' && editorView}
               {mobileView === 'project' && projectView}
