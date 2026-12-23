@@ -101,4 +101,8 @@ Il bundle di produzione è un unico file `dist/index.html` (grazie a `vite-plugi
 
 Realizzato da **Alex Mirici — Web Developer**.
 
+## 📄 Licenza e contributi
+
+FileForge è rilasciato sotto la [Licenza MIT](LICENSE). Per contribuire, apri una issue o una pull request: consulta [CONTRIBUTING.md](CONTRIBUTING.md) e il [Codice di Condotta](CODE_OF_CONDUCT.md). Per segnalazioni di sicurezza vedi [SECURITY.md](SECURITY.md).
+
 © 2026 Alex Mirici Web Developer. Tutti i diritti riservati.
