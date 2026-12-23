@@ -298,7 +298,7 @@ export default function App() {
 
       <main className="flex min-w-0 flex-1 flex-col lg:flex">
         <div className="flex h-10 shrink-0 items-center border-b border-line bg-[#0e121a]">
-          <div className="flex min-w-0 flex-1 items-center overflow-x-auto overflow-touch">
+          <div className="flex min-w-0 flex-1 items-center overflow-x-auto [-webkit-overflow-scrolling:touch]">
             {files.map((f) => {
               const isActive = f.id === active?.id;
               return (
@@ -319,7 +319,7 @@ export default function App() {
                   <button
                     onClick={() => deleteFile(f.id)}
                     title="Chiudi file"
-                    className="rounded p-0.5 text-mute opacity-0 transition hover:bg-hover hover:text-rose group-hover:opacity-100"
+                    className="rounded p-0.5 text-mute opacity-0 transition hover:bg-hover hover:text-rose group-hover:opacity-100 max-sm:opacity-60"
                   >
                     <X size={11} />
                   </button>
@@ -546,7 +546,7 @@ export default function App() {
   const editorView = (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* File tabs */}
-      <div className="flex h-12 shrink-0 items-center border-b border-line bg-[#0e121a] px-2 overflow-x-auto overflow-touch">
+      <div className="flex h-12 shrink-0 items-center border-b border-line bg-[#0e121a] px-2 overflow-x-auto [-webkit-overflow-scrolling:touch]">
         <div className="flex min-w-0 flex-1 items-center gap-1">
           {files.map((f) => {
             const isActive = f.id === active?.id;
