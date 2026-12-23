@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check, Code2, Columns2, Copy, Download, Eye, EyeOff, FileCode2, FilePlus2, FolderArchive,
-  LayoutGrid, Search, Sparkles, Wand2, X, MoreVertical, Trash2,
+  LayoutGrid, Sparkles, Wand2, X, MoreVertical, Trash2,
 } from 'lucide-react';
 import CodeEditor from './components/CodeEditor';
 import Preview from './components/Preview';
@@ -298,7 +298,7 @@ export default function App() {
 
       <main className="flex min-w-0 flex-1 flex-col lg:flex">
         <div className="flex h-10 shrink-0 items-center border-b border-line bg-[#0e121a]">
-          <div className="flex min-w-0 flex-1 items-center overflow-x-auto">
+          <div className="flex min-w-0 flex-1 items-center overflow-x-auto overflow-touch">
             {files.map((f) => {
               const isActive = f.id === active?.id;
               return (
@@ -484,8 +484,8 @@ export default function App() {
   const mobileHeader = (
     <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-3">
       <div className="flex items-center gap-2">
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber to-[#e08e2d] shadow-lg shadow-amber/15">
-          <Sparkles size={13} className="text-ink" strokeWidth={2.4} />
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber to-[#e08e2d] shadow-lg shadow-amber/15">
+          <Sparkles size={15} className="text-ink" strokeWidth={2.4} />
         </div>
         <h1 className="text-sm font-bold tracking-tight text-white">FileForge</h1>
       </div>
@@ -494,24 +494,24 @@ export default function App() {
           <button
             onClick={handleDownloadActive}
             disabled={!active}
-            className="flex items-center gap-1.5 rounded-lg bg-amber px-2.5 py-1.5 text-xs font-bold text-ink transition hover:bg-[#ffc85c] disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg bg-amber px-3 py-2 text-[11px] font-bold text-ink transition hover:bg-[#ffc85c] disabled:opacity-40 active:bg-[#ffc85c]"
           >
-            <Download size={13} />
+            <Download size={14} />
             <span className="hidden sm:inline">Scarica</span>
           </button>
         )}
         <button
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-elev text-soft transition hover:border-amber/50 hover:text-amber"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-elev text-soft transition hover:border-amber/50 hover:text-amber active:bg-elev/80"
           title="Altro"
         >
-          <MoreVertical size={16} />
+          <MoreVertical size={18} />
         </button>
       </div>
     </header>
   );
 
   const mobileBottomNav = (
-    <nav className="flex shrink-0 border-t border-line bg-panel px-2 py-2">
+    <nav className="flex shrink-0 border-t border-line bg-panel px-2 pb-2 pt-1">
       <div className="grid w-full grid-cols-3 gap-1 rounded-lg bg-ink p-1">
         {([
           ['templates', LayoutGrid, 'Modelli'],
@@ -521,11 +521,11 @@ export default function App() {
           <button
             key={key}
             onClick={() => setMobileView(key)}
-            className={`flex flex-col items-center justify-center gap-0.5 rounded-md py-2 text-[10px] font-semibold transition ${
-              mobileView === key ? 'bg-elev text-amber shadow-sm' : 'text-mute'
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-md py-2 text-[10px] font-semibold transition ${
+              mobileView === key ? 'bg-elev text-amber shadow-sm' : 'text-mute hover:text-soft active:bg-elev/80'
             }`}
           >
-            <Icon size={16} />
+            <Icon size={18} />
             <span className="truncate">{label}</span>
           </button>
         ))}
@@ -533,89 +533,20 @@ export default function App() {
     </nav>
   );
 
-  /* ── Mobile: Templates view ── */
+  /* ── Mobile: Templates view (usa il componente condiviso) ── */
   const templatesView = (
-    <div className="flex h-full min-h-0 flex-col bg-panel">
-      <div className="shrink-0 border-b border-line p-3">
-        <div className="relative">
-          <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-mute" />
-          <input
-            className="w-full rounded-lg border border-line bg-ink py-2.5 pl-9 pr-8 text-xs text-white outline-none transition placeholder:text-mute focus:border-amber/60"
-            placeholder="Cerca .env, .sh, json..."
-          />
-        </div>
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
-          {['Tutti', 'Dotfile', 'Script', 'Config', 'Web', 'Dati', 'Sistema', 'Documenti'].map((c) => (
-            <button
-              key={c}
-              className="shrink-0 rounded-md border px-2.5 py-1 text-[11px] font-medium transition border-line bg-elev text-mute hover:border-line hover:text-soft"
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-      </div>
-      <form className="shrink-0 border-b border-line bg-[#0f131c] p-3" onSubmit={(e) => {
-        e.preventDefault();
-        const input = e.currentTarget.elements.namedItem('name') as HTMLInputElement | null;
-        if (input) createCustom(input.value);
-      }}>
-        <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-mute">
-          <Sparkles size={12} className="text-amber" /> Nome / estensione libera
-        </label>
-        <input
-          name="name"
-          placeholder="es. .miofile, config.toml, script.rb"
-          className="w-full rounded-lg border border-line bg-ink px-3 py-2 font-mono text-xs text-white outline-none placeholder:text-[#5a6580] focus:border-amber/60"
-        />
-        <div className="mt-2 flex flex-wrap gap-1">
-          {['.gitignore', 'Dockerfile', 'config.toml', 'app.swift', 'backup.command'].map((hint) => (
-            <button
-              key={hint}
-              type="button"
-              onClick={() => createCustom(hint)}
-              className="rounded border border-line-soft bg-elev px-1.5 py-0.5 font-mono text-[10px] text-mute transition hover:border-amber/40 hover:text-amber"
-            >
-              {hint}
-            </button>
-          ))}
-        </div>
-      </form>
-      <div className="min-h-0 flex-1 overflow-y-auto p-2">
-        <div className="px-2 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-widest text-[#5f6a82]">
-          Modelli disponibili · {TEMPLATES.length}
-        </div>
-        <div className="space-y-1">
-          {TEMPLATES.map((t) => {
-            const activeTpl = t.id === active?.templateId;
-            return (
-              <button
-                key={t.id}
-                onClick={() => openTemplate(t)}
-                className={`group flex w-full items-start gap-2.5 rounded-lg border p-2.5 text-left transition ${
-                  activeTpl ? 'border-amber/45 bg-amber/[0.08]' : 'border-transparent hover:border-line hover:bg-elev'
-                }`}
-              >
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-amber/25 bg-amber/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber">
-                  {t.badge}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-mono text-[12px] font-semibold text-[#e6ebf5]">{t.name}</span>
-                  <span className="mt-0.5 block line-clamp-2 text-[11px] leading-snug text-mute">{t.description}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+    <TemplateSidebar
+      onCreateFromTemplate={openTemplate}
+      onCreateCustom={createCustom}
+      activeTemplateId={active?.templateId}
+    />
   );
 
   /* ── Mobile: Editor view ── */
   const editorView = (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* File tabs */}
-      <div className="flex h-10 shrink-0 items-center border-b border-line bg-[#0e121a] px-2 overflow-x-auto">
+      <div className="flex h-12 shrink-0 items-center border-b border-line bg-[#0e121a] px-2 overflow-x-auto overflow-touch">
         <div className="flex min-w-0 flex-1 items-center gap-1">
           {files.map((f) => {
             const isActive = f.id === active?.id;
@@ -624,27 +555,27 @@ export default function App() {
                 key={f.id}
                 onClick={() => setActiveId(f.id)}
                 className={isActive
-                  ? 'shrink-0 flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition border-amber/50 bg-amber/[0.10] text-amber'
-                  : 'shrink-0 flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition border-transparent text-mute hover:bg-elev hover:text-soft'
+                  ? 'shrink-0 flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-medium transition border-amber/50 bg-amber/[0.10] text-amber active:bg-amber/20'
+                  : 'shrink-0 flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[11px] font-medium transition border-transparent text-mute hover:bg-elev hover:text-soft active:bg-elev/80'
                 } title={f.name}>
-                {isHiddenFile(f.name) && <EyeOff size={10} className="text-amber/80" />}
+                {isHiddenFile(f.name) && <EyeOff size={11} className="text-amber/80" />}
                 <span className="max-w-[120px] truncate font-mono">{getBaseName(f.name)}</span>
                 <button
                   onClick={(ev) => { ev.stopPropagation(); deleteFile(f.id); }}
-                  className="ml-1 shrink-0 rounded p-0.5 text-mute opacity-60 transition hover:text-rose hover:opacity-100"
+                  className="ml-1 shrink-0 rounded p-1 text-mute opacity-70 transition hover:text-rose hover:opacity-100 active:bg-rose/10"
                   title="Rimuovi"
                 >
-                  <X size={10} />
+                  <X size={12} />
                 </button>
               </button>
             );
           })}
           <button
             onClick={addBlank}
-            className="shrink-0 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-elev text-soft transition hover:bg-hover hover:text-amber"
+            className="shrink-0 flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-elev text-soft transition hover:bg-hover hover:text-amber active:bg-elev/80"
             title="Nuovo file vuoto"
           >
-            <FilePlus2 size={13} />
+            <FilePlus2 size={15} />
           </button>
         </div>
       </div>
@@ -682,13 +613,13 @@ export default function App() {
                   key={mode}
                   onClick={() => setEditorMode(mode === 'preview' ? 'preview' : 'edit')}
                   title={label}
-                  className={`flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition ${
+                  className={`flex items-center gap-1 rounded px-2.5 py-1.5 text-[11px] font-medium transition ${
                     (mode === 'edit' ? editorMode === 'edit' : editorMode === 'preview')
                       ? 'bg-elev text-amber'
-                      : 'text-mute hover:text-soft'
+                      : 'text-mute hover:text-soft active:bg-elev/80'
                   }`}
                 >
-                  <Icon size={12} />
+                  <Icon size={13} />
                   <span className="block">{label}</span>
                 </button>
               ))}
@@ -698,19 +629,19 @@ export default function App() {
               <div className="relative">
                 <button
                   onClick={() => setSnippetOpen((v) => !v)}
-                  className="flex items-center gap-1 rounded-md border border-line bg-elev px-2 py-1 text-[11px] text-soft transition hover:border-amber/40 hover:text-amber"
+                  className="flex items-center gap-1 rounded-md border border-line bg-elev px-2.5 py-1.5 text-[11px] text-soft transition hover:border-amber/40 hover:text-amber active:bg-elev/80"
                 >
-                  <Wand2 size={12} /> Snippet
+                  <Wand2 size={13} /> Snippet
                 </button>
                 {snippetOpen && (
                   <>
                     <div className="fixed inset-0 z-20" onClick={() => setSnippetOpen(false)} />
-                    <div className="animate-pop absolute bottom-[56px] right-2 z-30 w-48 rounded-lg border border-line bg-elev p-1 shadow-2xl">
+                    <div className="animate-pop absolute bottom-[60px] right-2 z-30 w-48 rounded-lg border border-line bg-elev p-1 shadow-2xl">
                       {SNIPPETS.map((s) => (
                         <button
                           key={s.label}
                           onClick={() => insertSnippet(typeof s.text === 'function' ? s.text() : s.text)}
-                          className="block w-full rounded px-2.5 py-2 text-left text-[11px] text-soft transition hover:bg-hover hover:text-amber"
+                          className="block w-full rounded px-2.5 py-2 text-left text-[11px] text-soft transition hover:bg-hover hover:text-amber active:bg-elev"
                         >
                           {s.label}
                         </button>
@@ -723,24 +654,24 @@ export default function App() {
                 <button
                   onClick={handleFormatJson}
                   title="Formatta JSON"
-                  className="rounded-md border border-line bg-elev p-1.5 text-soft transition hover:border-mint/40 hover:text-mint"
+                  className="rounded-md border border-line bg-elev p-2 text-soft transition hover:border-mint/40 hover:text-mint active:bg-elev/80"
                 >
-                  <Code2 size={13} />
+                  <Code2 size={14} />
                 </button>
               )}
               <button
                 onClick={handleCopy}
                 title="Copia contenuto"
-                className="rounded-md border border-line bg-elev p-1.5 text-soft transition hover:border-mint/40 hover:text-mint"
+                className="rounded-md border border-line bg-elev p-2 text-soft transition hover:border-mint/40 hover:text-mint active:bg-elev/80"
               >
-                <Copy size={13} />
+                <Copy size={14} />
               </button>
               <button
                 onClick={handleDownloadActive}
                 title="Scarica file"
-                className="flex items-center gap-1 rounded-md border border-amber/40 bg-amber/10 px-2 py-1 text-[11px] font-medium text-amber transition hover:bg-amber/20"
+                className="flex items-center gap-1 rounded-md border border-amber/40 bg-amber/10 px-2.5 py-1.5 text-[11px] font-medium text-amber transition hover:bg-amber/20 active:bg-amber/20"
               >
-                <Download size={12} /> <span className="hidden sm:inline">.{getExtension(active.name) || 'file'}</span>
+                <Download size={13} /> <span className="hidden sm:inline">.{getExtension(active.name) || 'file'}</span>
               </button>
             </div>
           </div>

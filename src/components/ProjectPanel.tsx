@@ -74,16 +74,16 @@ export default function ProjectPanel({
                 <button
                   onClick={() => onDownloadOne(f)}
                   title="Scarica questo file"
-                  className="shrink-0 rounded p-1 text-mute opacity-70 transition hover:bg-hover hover:text-mint hover:opacity-100"
+                  className="shrink-0 rounded p-1.5 text-mute opacity-80 transition hover:bg-hover hover:text-mint hover:opacity-100 active:bg-hover"
                 >
-                  <Download size={13} />
+                  <Download size={14} />
                 </button>
                 <button
                   onClick={() => onDelete(f.id)}
                   title="Rimuovi dal progetto"
-                  className="shrink-0 rounded p-1 text-mute opacity-60 transition hover:bg-rose/10 hover:text-rose hover:opacity-100"
+                  className="shrink-0 rounded p-1.5 text-mute opacity-70 transition hover:bg-rose/10 hover:text-rose hover:opacity-100 active:bg-rose/20"
                 >
-                  <Trash2 size={13} />
+                  <Trash2 size={14} />
                 </button>
               </div>
             );

@@ -72,15 +72,15 @@ export default function TemplateSidebar({ onCreateFromTemplate, onCreateCustom, 
         </div>
 
         {/* Categories */}
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+        <div className="mt-3 flex gap-1.5 overflow-x-auto overflow-touch pb-1">
           {CATEGORIES.map((c) => (
             <button
               key={c}
               onClick={() => setCategory(c)}
-              className={`shrink-0 rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+              className={`shrink-0 rounded-md border min-h-[10px] px-3 py-2 text-[11px] font-medium transition ${
                 category === c
                   ? 'border-amber/50 bg-amber/15 text-amber'
-                  : 'border-line bg-elev text-mute hover:border-line hover:text-soft'
+                  : 'border-line bg-elev text-mute hover:border-line hover:text-soft active:bg-elev/80'
               }`}
             >
               {c}
