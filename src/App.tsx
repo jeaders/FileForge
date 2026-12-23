@@ -817,7 +817,11 @@ export default function App() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-ink text-[#e6ebf5]">
       {typeof window !== 'undefined' && window.innerWidth >= 1024
-        ? desktopLayout
+        ? (
+          <div className="flex min-h-0 flex-1 lg:flex">
+            {desktopLayout}
+          </div>
+        )
         : (
           <>
             {mobileHeader}
