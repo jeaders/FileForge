@@ -18,7 +18,7 @@ Ideale da smartphone, tablet o desktop quando ti serve un file al volo e non hai
 
 Puoi usare FileForge immediatamente senza installare nulla:
 
-https://fileforge.netlify.app
+https://allfileforge.netlify.app
 
 L'app è client-only: tutto il lavoro resta nel tuo browser (`localStorage`), nulla viene salvato o trasmesso a un server remoto.
 
@@ -53,34 +53,22 @@ Se preferisci non usare la versione online, puoi eseguire FileForge sul tuo comp
 ### Avvio in sviluppo
 
 ```bash
-# Clona il repository
 git clone https://github.com/jeaders/FileForge.git
 cd FileForge
-
-# Installa le dipendenze
 npm install
-
-# Avvia il server di sviluppo (http://localhost:5173)
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
 ### Build di produzione
 
 ```bash
-# Verifica TypeScript
-npm run typecheck
-
-# Esegui i test
-npm run test
-
-# Genera il bundle in dist/ (singolo index.html, pronto per host statico)
-npm run build
-
-# Anteprima locale del build
-npm run preview  # http://localhost:4173
+npm run typecheck  # TypeScript in strict mode
+npm run test       # suite di test
+npm run build      # produce dist/index.html (bundle unico, pronto per host statico)
+npm run preview    # serve il build in locale su http://localhost:4173
 ```
 
-Il bundle di produzione è un unico file `dist/index.html` (grazie a `vite-plugin-singlefile`): puoi caricarlo su qualsiasi host statico (Netlify, Vercel, GitHub Pages, un server nginx, ecc.) senza configurazione aggiuntiva.
+Il bundle di produzione è un unico file `dist/index.html` (grazie a `vite-plugin-singlefile`): puoi caricarlo su qualsiasi host statico (Netlify, Vercel, GitHub Pages, nginx, ecc.) senza configurazione aggiuntiva.
 
 ### Script disponibili
 
@@ -93,45 +81,6 @@ Il bundle di produzione è un unico file `dist/index.html` (grazie a `vite-plugi
 | `npm run test` | Esegue la suite di test (vitest) |
 | `npm run test:watch` | Test in modalità watch |
 
-## ☁️ Deploy automatico su Netlify
-
-FileForge è già configurato per il deploy automatico su Netlify tramite `netlify.toml`:
-
-```toml
-[build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "22"
-```
-
-### Come attivare il deploy automatico
-
-1. Pusha il codice su GitHub (vedi sotto).
-2. Vai su [Netlify](https://app.netlify.com/) → **Add new site** → **Import an existing project** → seleziona **GitHub** e scegli il repo `jeaders/FileForge`.
-3. Lascia le impostazioni predefinite:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-4. Clicca **Deploy site**.
-
-Da quel momento, ogni push sul branch `main` attiva un nuovo deploy automatico. Il sito sarà raggiungibile su `fileforge.netlify.app` (o sul dominio che assegni in Netlify).
-
-Non sono necessarie variabili d'ambiente: l'app è client-only e non salva nulla su un server.
-
-## 🔄 Pubblicare su GitHub
-
-Il repository è già configurato. Per pubblicare il branch `main`:
-
-```bash
-cd /Users/jeaders/Desktop/FileForge
-git remote add origin https://github.com/jeaders/FileForge.git
-git branch -M main
-git push -u origin main
-```
-
-Dopo il push, collega il repo su Netlify come descritto sopra per attivare il deploy automatico.
-
 ## 🔒 Privacy e sicurezza
 
 - Tutto avviene **lato client**: nessun file viene caricato su server, nessun account richiesto.
@@ -143,7 +92,7 @@ Dopo il push, collega il repo su Netlify come descritto sopra per attivare il de
 - React 19 + TypeScript (strict)
 - Vite 7 + Tailwind CSS 4
 - lucide-react (icone)
-- jspack / JSZip (esportazione ZIP)
+- JSZip (esportazione ZIP)
 - marked (anteprima Markdown)
 - vite-plugin-singlefile (bundle singolo `index.html`)
 - Vitest (test)

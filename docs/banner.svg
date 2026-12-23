@@ -25,7 +25,7 @@
   <text x="120" y="132" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800" fill="#ffffff" letter-spacing="-1">FileForge</text>
   <text x="120" y="176" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="500" fill="#b8c2d6">Crea qualsiasi file dal browser — .txt, .env, .sh, .gitignore, .html, .py e molto altro.</text>
   <text x="120" y="212" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#8b95ab">Anteprima live · Esportazione ZIP · Salvataggio automatico in localStorage · Client-only, nessun server.</text>
-  <text x="120" y="256" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="500" fill="#f5b942">fileforge.netlify.app</text>
+  <text x="120" y="256" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="500" fill="#f5b942">allfileforge.netlify.app</text>
   <g transform="translate(1020 192)">
     <path d="M0 0 L16 20 L32 0 Z" fill="#f5b942"/>
     <text x="40" y="16" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#e6ebf5">100% lato client</text>
