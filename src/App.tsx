@@ -535,6 +535,13 @@ export default function App() {
           </button>
         )}
         <button
+          onClick={openFilePicker}
+          title="Importa file"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-elev text-soft transition hover:border-mint/40 hover:text-mint active:bg-elev/80"
+        >
+          <Import size={18} />
+        </button>
+        <button
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-elev text-soft transition hover:border-amber/50 hover:text-amber active:bg-elev/80"
           title="Altro"
         >
